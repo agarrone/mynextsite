@@ -13,9 +13,4 @@ export const contacts: { name: Localized; href: string }[] = [
   },
   { name: same("GitHub"), href: "https://github.com/agarrone" },
   { name: same("X"), href: "https://x.com/antonin_garrone" },
-  {
-    name: same("Bluesky"),
-    href: "https://bsky.app/profile/agarrone.bsky.social",
-  },
-  { name: same("Mastodon"), href: "https://mastodon.social/@agarrone" },
 ];

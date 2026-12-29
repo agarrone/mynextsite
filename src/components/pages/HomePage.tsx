@@ -28,8 +28,6 @@ const personSchema = {
     "https://www.linkedin.com/in/antonin-garrone-8272bb154/",
     "https://github.com/agarrone",
     "https://x.com/antonin_garrone",
-    "https://bsky.app/profile/agarrone.bsky.social",
-    "https://mastodon.social/@agarrone",
   ],
 };
 
