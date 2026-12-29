@@ -7,7 +7,7 @@ type Theme = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ label }: { label: string }) {
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Theme>("light");
 
@@ -44,7 +44,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={handleToggle}
-      aria-label="Toggle dark mode"
+      data-cuelume-toggle
+      aria-label={label}
       className="flex h-9 w-9 items-center justify-center text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}

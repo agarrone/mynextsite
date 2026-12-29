@@ -28,8 +28,14 @@
   --background: #ffffff;
   --foreground: #1c222e;
   --text-primary: #1c222e;
-  --text-muted: #7a7a7a;
+  --text-muted: #6b6b6b;
   --border: #e5e5e5;
+  /* Greens of the GitHub contribution graph. */
+  --contribution-0: #ebedf0;
+  --contribution-1: #9be9a8;
+  --contribution-2: #40c463;
+  --contribution-3: #30a14e;
+  --contribution-4: #216e39;
   color-scheme: light;
 }
 
@@ -37,6 +43,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Satoshi", system-ui, sans-serif;
+
+  /* Text sizes: dates, body, titles. */
+  --text-xs: 13px;
+  --text-xs--line-height: 18px;
+  --text-sm: 15px;
+  --text-sm--line-height: 22px;
+  --text-base: 17px;
+  --text-base--line-height: 26px;
 }
 
 :root[data-theme="dark"] {
@@ -45,7 +59,24 @@
   --text-primary: #f0f5ff;
   --text-muted: #9c9c9c;
   --border: #2a2a2a;
+  --contribution-0: #2a2a2a;
+  --contribution-1: #0e4429;
+  --contribution-2: #006d32;
+  --contribution-3: #26a641;
+  --contribution-4: #39d353;
   color-scheme: dark;
+}
+
+:root[data-theme="dark"] .logo[data-dark-theme="white"] {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-theme="dark"] .logo[data-dark-theme="light"] {
+  filter: invert(0.75) hue-rotate(180deg) saturate(1.8);
+}
+
+:root[data-theme="dark"] .logo[data-dark-theme="brighter"] {
+  filter: brightness(1.4);
 }
 
 body {
@@ -63,17 +94,395 @@ a:hover {
   text-decoration: underline;
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Rows that are one large link, with a background gliding under the mouse. */
+a.row-link:hover {
+  text-decoration: none;
+}
+
+.row-marker {
+  position: absolute;
+  z-index: -1;
+  left: -8px;
+  right: -8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text-primary) 5%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    top var(--top-duration, 0.18s) cubic-bezier(0.2, 0.7, 0.2, 1),
+    bottom var(--bottom-duration, 0.18s) cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.15s ease-out;
+}
+
+.row-marker[data-direction="down"] {
+  --top-duration: 0.34s;
+}
+
+.row-marker[data-direction="up"] {
+  --bottom-duration: 0.34s;
+}
+
+.row-marker[data-jump] {
+  transition: none;
+}
+
+.row-marker[data-visible] {
+  opacity: 1;
+}
+
+:root[data-theme="dark"] .row-marker {
+  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
+}
+
+/* Preview of a link, shown above the hovered row or below it. */
+.preview-card {
+  --offset: 8px;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  padding: 16px;
+  color: var(--text-primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.1),
+    0 2px 4px -2px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transform-origin: bottom;
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.15s ease-out,
+    display 0.15s allow-discrete,
+    overlay 0.15s allow-discrete;
+}
+
+a.preview-card:hover {
+  text-decoration: none;
+}
+
+/* On a touch screen, the card is what follows the link. */
+.preview-card[data-touch] {
+  pointer-events: auto;
+}
+
+.preview-arrow {
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--text-muted);
+}
+
+.preview-card[data-touch] .preview-arrow {
+  display: block;
+}
+
+@media (max-width: 639px) {
+  .preview-card {
+    width: calc(100vw - 32px);
   }
 }
 
-.fade-up {
-  animation: fade-up 0.45s ease-out 0.12s both;
+.preview-card[data-side="bottom"] {
+  --offset: -8px;
+  transform-origin: top;
+}
+
+.preview-card:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .preview-card:popover-open {
+    opacity: 0;
+    transform: translateY(var(--offset)) scale(0.95);
+  }
+}
+
+:root[data-theme="dark"] .preview-card {
+  background: #171717;
+}
+
+/* The 404 page holds both languages and shows that of the address. */
+html[lang="fr"] [data-not-found="en"],
+html[lang="en"] [data-not-found="fr"] {
+  display: none;
+}
+
+/* Blocks of a page appear one after the other, out of a slight blur. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+}
+
+.reveal {
+  animation: reveal 0.9s ease both;
+  animation-delay: calc(0.2s * var(--order, 0));
+}
+
+/* Faster once the visitor moves from page to page. */
+[data-navigated] .reveal {
+  animation-duration: 0.6s;
+  animation-delay: calc(0.1s + 0.05s * var(--order, 0));
+}
+
+/* The previous page fades into a blur; the new one appears with .reveal. */
+@keyframes page-exit {
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-exit 0.2s ease-in-out both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: none;
+}
+
+/* The menu and icons stay in place, above the pages. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(site-nav) {
+  z-index: 1;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(site-nav) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+/*
+ * The dot of the menu flies to the new page, swinging out to the left, then
+ * pushes its name aside. Same movements as craft.gustavofior.com, whose springs
+ * are written here as linear() curves.
+ */
+@keyframes nav-dot-fly {
+  from {
+    transform: translateY(calc((100% + 0.25rem) * var(--rows)));
+  }
+}
+
+@keyframes nav-dot-swing {
+  30% {
+    transform: translateX(var(--swing));
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: translateX(-5px);
+    animation-timing-function: ease-out;
+  }
+}
+
+.nav-dot {
+  animation: nav-dot-fly 0.3s linear(0, 0.163, 0.432, 0.658, 0.812, 0.904, 0.955, 0.981, 0.993, 0.998, 1, 1.001, 1) both;
+}
+
+.nav-dot > span {
+  animation: nav-dot-swing 0.35s ease-out both;
+}
+
+.nav-label {
+  display: inline-block;
+  transition: transform 0.3s linear(0, 0.191, 0.514, 0.776, 0.933, 1.006, 1.027, 1.026, 1.017, 1.009, 1.003, 1, 1);
+}
+
+.nav-label[data-current] {
+  transform: translateX(10px);
+}
+
+.nav-label[data-pushed] {
+  transition: transform 0.25s linear(0, 0.192, 0.483, 0.707, 0.847, 0.926, 0.966, 0.985, 0.994, 0.998, 1) 0.28s;
+}
+
+/* Content fades out as it scrolls behind the header icons. */
+.site-header {
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--background) 60%, transparent);
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+@media (min-width: 64rem) {
+  .site-header {
+    background: none;
+  }
+}
+
+/* Side menu on small screens. */
+.mobile-menu {
+  width: 260px;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+  transition:
+    transform 0.25s ease-out,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.mobile-menu[open] {
+  transform: none;
+}
+
+.mobile-menu::backdrop {
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  .mobile-menu[open] {
+    transform: translateX(-100%);
+  }
+}
+
+/* PDF reader: a rounded frame around white sheets. */
+.pdf-reader {
+  --frame: #f4f4f4;
+  width: min(880px, 100vw - 24px);
+  max-width: none;
+  height: min(920px, 100dvh - 24px);
+  max-height: none;
+  margin: auto;
+  overflow: hidden;
+  background: var(--frame);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+:root[data-theme="dark"] .pdf-reader {
+  --frame: #1a1a1a;
+}
+
+.pdf-reader[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .pdf-reader[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.pdf-reader::backdrop {
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+
+.pdf-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 4px 24px;
+  border-radius: 12px;
+  outline-offset: -2px;
+}
+
+.pdf-page {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 1px rgb(0 0 0 / 0.04);
+}
+
+/* Invisible text laid over the drawn page, so it can be selected. */
+.pdf-text {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.pdf-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.pdf-text > :not(.markedContent),
+.pdf-text .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+    scale(var(--min-font-size-inv));
+}
+
+.pdf-text .markedContent {
+  display: contents;
+}
+
+.pdf-text ::selection {
+  background: rgb(0 90 255 / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .nav-dot,
+  .nav-dot > span,
+  ::view-transition-old(.page-exit) {
+    animation: none;
+  }
+
+  .preview-card,
+  .mobile-menu,
+  .row-marker,
+  .nav-label,
+  .nav-label[data-pushed],
+  .pdf-reader {
+    transition: none;
+  }
 }

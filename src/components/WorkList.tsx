@@ -1,0 +1,37 @@
+import CurrentTag from "@/components/CurrentTag";
+import GlidingList from "@/components/GlidingList";
+import Logo from "@/components/Logo";
+import RowLink from "@/components/RowLink";
+import type { Lang } from "@/content/i18n";
+import { workItems } from "@/content/work";
+
+export default function WorkList({ lang }: { lang: Lang }) {
+  return (
+    <GlidingList>
+      <ul className="flex flex-col">
+        {workItems.map((item) => (
+          <li key={`${item.company}-${item.role.fr}`}>
+            <RowLink href={item.companyHref} className="py-2.5">
+              <div className="flex items-start gap-3">
+                <Logo src={item.image} />
+                <div className="min-w-0 flex-1">
+                  {item.company}{" "}
+                  <span className="text-[var(--text-muted)]">
+                    {item.role[lang]}
+                  </span>
+                  {item.isCurrent && <> <CurrentTag lang={lang} /></>}
+                </div>
+                <span className="shrink-0 text-xs leading-[22px] text-[var(--text-muted)]">
+                  {item.date[lang]}
+                </span>
+              </div>
+              <p className="mt-1 text-[var(--text-muted)]">
+                {item.description[lang]}
+              </p>
+            </RowLink>
+          </li>
+        ))}
+      </ul>
+    </GlidingList>
+  );
+}

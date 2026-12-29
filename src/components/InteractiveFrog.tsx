@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import FrogEyes from "@/components/FrogEyes";
+import FrogTongue from "@/components/FrogTongue";
+import { useAsleep, useSurprise, useWink } from "@/components/useFrogMoods";
+import { useGaze } from "@/components/useGaze";
 
 type ClickState = "none" | "click1" | "click2" | "click3" | "annoyed";
 
@@ -19,8 +23,17 @@ const CLICK_IMAGES: Record<Exclude<ClickState, "none">, string> = {
 };
 
 const HOVER_IMAGE = "/frog/hover.png";
+const ASLEEP_IMAGE = "/frog/asleep.png";
+const SURPRISED_IMAGE = "/frog/surprised.png";
+/** Only the closed eye, laid over the current image. */
+const WINK_IMAGE = "/frog/wink.png";
 
-export default function InteractiveFrog() {
+export default function InteractiveFrog({ label }: { label: string }) {
+  const frogRef = useRef<HTMLDivElement>(null);
+  const gaze = useGaze(frogRef);
+  const asleep = useAsleep();
+  const winking = useWink();
+  const surprised = useSurprise(frogRef);
   const [isHovered, setIsHovered] = useState(false);
   const [clickState, setClickState] = useState<ClickState>("none");
   const [defaultImageIndex, setDefaultImageIndex] = useState(0);
@@ -61,11 +74,22 @@ export default function InteractiveFrog() {
     if (clickState !== "none") {
       return CLICK_IMAGES[clickState];
     }
+    if (surprised) {
+      return SURPRISED_IMAGE;
+    }
+    if (asleep) {
+      return ASLEEP_IMAGE;
+    }
     if (isHovered) {
       return HOVER_IMAGE;
     }
     return DEFAULT_IMAGES[defaultImageIndex];
-  }, [clickState, isHovered, defaultImageIndex]);
+  }, [clickState, surprised, asleep, isHovered, defaultImageIndex]);
+
+  // These two appear without warning, so they are loaded beforehand.
+  useEffect(() => {
+    for (const src of [SURPRISED_IMAGE, ASLEEP_IMAGE]) new Image().src = src;
+  }, []);
 
   const tilt = useMemo(() => {
     if (clickState === "click1") return "-3deg";
@@ -75,8 +99,16 @@ export default function InteractiveFrog() {
     return isHovered ? "3deg" : "0deg";
   }, [clickState, isHovered]);
 
+  const isSpecialPose =
+    currentImage === SURPRISED_IMAGE || currentImage === ASLEEP_IMAGE;
+  // Frowning or turned away, the frog no longer follows the mouse.
+  const eyesFollow =
+    !isSpecialPose && clickState !== "click3" && clickState !== "annoyed";
+  const isResting = DEFAULT_IMAGES.includes(currentImage);
+
   return (
     <div
+      ref={frogRef}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -85,6 +117,7 @@ export default function InteractiveFrog() {
         }
       }}
       onClick={handleClick}
+      data-cuelume-tap
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -93,7 +126,7 @@ export default function InteractiveFrog() {
       }}
       role="button"
       tabIndex={0}
-      aria-label="Interactive frog"
+      aria-label={label}
       style={{
         position: "relative",
         width: "80px",
@@ -119,7 +152,7 @@ export default function InteractiveFrog() {
       />
       <img
         src={currentImage}
-        alt="Interactive frog"
+        alt=""
         style={{
           position: "absolute",
           left: "50%",
@@ -127,11 +160,22 @@ export default function InteractiveFrog() {
           transform: "translate(-50%, -50%)",
           width: "80px",
           height: "80px",
-          borderRadius: "40px",
+          // What surrounds the frog in these poses would be cut by the circle.
+          borderRadius: isSpecialPose ? 0 : "40px",
           objectFit: "cover",
           pointerEvents: "none",
         }}
       />
+      {gaze && eyesFollow && (
+        <FrogEyes gaze={gaze} raisedLid={currentImage === HOVER_IMAGE} />
+      )}
+      <img
+        src={WINK_IMAGE}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-20 w-20 max-w-none object-cover"
+        style={{ visibility: winking && isResting ? "visible" : "hidden" }}
+      />
+      <FrogTongue active={clickState === "none" && !isSpecialPose} />
     </div>
   );
 }
