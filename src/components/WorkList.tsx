@@ -15,11 +15,9 @@ export default function WorkList({ lang }: { lang: Lang }) {
               <div className="flex items-start gap-3">
                 <Logo src={item.image} />
                 <div className="min-w-0 flex-1">
-                  {item.company}{" "}
-                  <span className="text-[var(--text-muted)]">
-                    {item.role[lang]}
-                  </span>
+                  {item.role[lang]}
                   {item.isCurrent && <> <CurrentTag lang={lang} /></>}
+                  <div className="text-[var(--text-muted)]">{item.company}</div>
                 </div>
                 <span className="shrink-0 text-xs leading-[22px] text-[var(--text-muted)]">
                   {item.date[lang]}
