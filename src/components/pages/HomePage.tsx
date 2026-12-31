@@ -38,7 +38,7 @@ const personSchema = {
 };
 
 const dataGouv = (
-  <a href="https://www.data.gouv.fr" className="text-link">
+  <a href="https://www.data.gouv.fr" className="hover:underline">
     <Logo src="/logos/datagouv.png" isInline />
     data.gouv.fr
   </a>

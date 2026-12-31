@@ -71,25 +71,6 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Link within a sentence, as on craft.gustavofior.com: a light underline that
- * turns into a soft background under the mouse. */
-.text-link {
-  margin: 0 -2px 0 -4px;
-  padding: 3px 3px 3px 4px;
-  border-radius: 6px;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  text-underline-offset: 4px;
-  transition:
-    background-color 0.15s,
-    text-decoration-color 0.15s;
-}
-
-.text-link:hover {
-  background: color-mix(in srgb, var(--text-primary) 9%, transparent);
-  text-decoration-color: transparent;
-}
-
 /* Rows that are one large link, with a background gliding under the mouse. */
 a.row-link:hover {
   text-decoration: none;
