@@ -1,5 +1,4 @@
 import ContributionCard from "@/components/ContributionCard";
-import CurrentTag from "@/components/CurrentTag";
 import GlidingList from "@/components/GlidingList";
 import Logo from "@/components/Logo";
 import PostCard from "@/components/PostCard";
@@ -72,12 +71,6 @@ function RowContent({ item, lang }: { item: HomeItem; lang: Lang }) {
               {" "}
               {item.description[lang]}
             </span>
-          )}
-          {item.isCurrent && (
-            <>
-              {" "}
-              <CurrentTag lang={lang} />
-            </>
           )}
         </span>
         {item.year && (

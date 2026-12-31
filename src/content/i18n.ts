@@ -63,16 +63,16 @@ export const pages: Record<
       en: "Antonin Garrone | Product Manager & Product Designer",
     },
     description: {
-      fr: "Antonin Garrone, product manager et product designer à Paris, travaille avec l’équipe de data.gouv.fr, la plateforme de données publiques.",
-      en: "Antonin Garrone is a product manager and product designer in Paris, working with the team behind data.gouv.fr, the French public data platform.",
+      fr: "Product manager et product designer, curieux, touche-à-tout, avec un faible pour l’open data et l’open source.",
+      en: "Product manager and product designer, curious about most things, with a soft spot for open data and open source.",
     },
   },
   writing: {
     name: { fr: "Écrits", en: "Writing" },
     title: { fr: "Écrits | Antonin Garrone", en: "Writing | Antonin Garrone" },
     description: {
-      fr: "Articles et réflexions d’Antonin Garrone sur l’open data et les services publics numériques.",
-      en: "Articles, essays, and notes by Antonin Garrone on product management, public interest technology, and open data.",
+      fr: "Quelques écrits sur l’open data dont j’ai retrouvé la trace en ligne.",
+      en: "Some pieces on open data I could find online.",
     },
   },
   speaking: {
@@ -82,18 +82,24 @@ export const pages: Record<
       en: "Speaking | Antonin Garrone",
     },
     description: {
-      fr: "Conférences, tables rondes et cours d’Antonin Garrone sur le produit, les services publics numériques et l’open data.",
-      en: "Talks, lectures, and speaking engagements by Antonin Garrone on product, public digital services, and open data.",
+      fr: "Quelques interventions sur l’open data dont j’ai retrouvé la trace en ligne.",
+      en: "Some talks on open data I could find online.",
     },
   },
   work: {
     name: { fr: "Parcours", en: "Work" },
     title: { fr: "Parcours | Antonin Garrone", en: "Work | Antonin Garrone" },
     description: {
-      fr: "Parcours professionnel d’Antonin Garrone : DINUM, data.gouv.fr, Etalab, OpenFisca et Agence Française de Développement.",
-      en: "Work experience of Antonin Garrone across DINUM, data.gouv.fr, Etalab, OpenFisca, and the Agence Française de Développement.",
+      fr: "Mon parcours dans l’ouverture des données publiques, depuis 2019.",
+      en: "My work on open public data, since 2019.",
     },
   },
+};
+
+/** Describes public/og.png, the image shown when a page is shared. */
+const shareImageAlt: Localized = {
+  fr: "Une grenouille verte en pixels, assise",
+  en: "A sitting green pixel-art frog",
 };
 
 /** Shared by every page; each page adds its own title and description. */
@@ -119,6 +125,9 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   const title = pages[page].title[lang];
   const description = pages[page].description[lang];
   const url = pagePath(page, lang);
+  const images = [
+    { url: "/og.png", width: 1200, height: 630, alt: shareImageAlt[lang] },
+  ];
 
   return {
     title,
@@ -129,17 +138,19 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
       types: { "text/plain": llmsPath(lang) },
     },
     openGraph: {
+      type: "website",
+      siteName: "Antonin Garrone",
       title,
       description,
       url,
       locale: lang === "fr" ? "fr_FR" : "en_US",
-      images: ["/og.png"],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og.png"],
+      images,
     },
   };
 };

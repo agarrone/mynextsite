@@ -23,8 +23,6 @@ export type HomeItem = {
   year?: number;
   /** File in public/logos. */
   logo?: string;
-  /** Shows the "Current" tag. */
-  isCurrent?: boolean;
   /** Post behind the link, shown as a card on hover. */
   post?: Post;
   /** GitHub user whose contribution graph is shown as a card on hover. */
@@ -53,7 +51,6 @@ export const current: HomeItem[] = [
     },
     url: "https://github.com/agarrone",
     contributionsOf: "agarrone",
-    isCurrent: true,
   },
 ];
 
