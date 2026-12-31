@@ -16,9 +16,9 @@ export default function ContributionCard({ contributions, lang }: Props) {
   const count = total.toLocaleString(lang);
 
   return (
-    <div className="text-xs sm:w-[408px]">
-      <p className="font-medium">Antonin Garrone</p>
-      <p className="text-[var(--text-muted)]">
+    <div className="sm:w-[408px]">
+      <p className="text-sm font-medium">Antonin Garrone</p>
+      <p className="text-xs text-[var(--text-muted)]">
         GitHub ·{" "}
         {lang === "fr"
           ? `${count} contributions en un an`

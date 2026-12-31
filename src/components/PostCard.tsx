@@ -44,7 +44,7 @@ export default function PostCard({ post, lang }: { post: Post; lang: Lang }) {
   const compact = new Intl.NumberFormat(lang, { notation: "compact" });
 
   return (
-    <div className="sm:w-[286px]">
+    <div className="sm:w-[320px]">
       <div className="flex items-center gap-2.5">
         <img
           src={network.avatar}
@@ -52,14 +52,14 @@ export default function PostCard({ post, lang }: { post: Post; lang: Lang }) {
           loading="lazy"
           className="h-9 w-9 rounded-full"
         />
-        <div className="text-xs">
-          <p className="font-medium">Antonin Garrone</p>
-          <p className="text-[var(--text-muted)]">
+        <div>
+          <p className="text-sm font-medium">Antonin Garrone</p>
+          <p className="text-xs text-[var(--text-muted)]">
             {network.name} · {date}
           </p>
         </div>
       </div>
-      <p lang="fr" className="mt-3 line-clamp-6 whitespace-pre-line text-xs">
+      <p lang="fr" className="mt-3 line-clamp-6 whitespace-pre-line text-sm">
         {post.text}
       </p>
       {post.image && (
