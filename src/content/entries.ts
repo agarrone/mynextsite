@@ -91,7 +91,7 @@ export const speaking: Entry[] = [
   },
   {
     year: 2026,
-    title: "Comment l'État peut soutenir la montée en capacité des collectivités en matière de données ?",
+    title: "Comment l'État peut soutenir les collectivités en matière de données ?",
     url: "https://www.interconnectes.com/e/journee-expert-data-paris-2026/session/cd7f69ff-90cf-f011-8195-0022487f0371/table-ronde-comment-les-initiatives-de-l-etat-peuvent-soutenir-la-montee-en-capacite-des-collectivites-en-matiere-de-donnees-",
     logo: "interconnectes.png",
   },
