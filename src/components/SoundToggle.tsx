@@ -33,7 +33,7 @@ export default function SoundToggle({ label }: { label: string }) {
     const next = !enabled;
     localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
     window.dispatchEvent(new Event(CHANGE_EVENT));
-    makeFrogReact(next ? "wink" : "ears");
+    makeFrogReact("wink");
     if (next) {
       setEnabled(true);
       void unlock();

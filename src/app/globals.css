@@ -229,57 +229,6 @@ html[lang="en"] [data-not-found="fr"] {
   -webkit-text-fill-color: currentcolor;
 }
 
-/* Pose of the frog when the language changes (see FrogGreeting.tsx). */
-@keyframes frog-hop {
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes frog-hide {
-  to {
-    visibility: hidden;
-  }
-}
-
-@keyframes frog-show {
-  from {
-    visibility: hidden;
-  }
-}
-
-.frog-greeting {
-  display: none;
-  position: absolute;
-  inset: 0;
-  width: 80px;
-  height: 80px;
-  max-width: none;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-[data-greeting="leaving"] .frog-greeting-there,
-[data-greeting="arriving"] .frog-greeting-here {
-  display: block;
-}
-
-[data-greeting="leaving"] .frog-greeting {
-  animation: frog-hop 0.25s ease-out;
-}
-
-[data-greeting="leaving"] .frog-pose {
-  visibility: hidden;
-}
-
-[data-greeting="arriving"] .frog-greeting {
-  animation: frog-hide 1.8s step-end both;
-}
-
-[data-greeting="arriving"] .frog-pose {
-  animation: frog-show 1.8s step-end both;
-}
-
 /* The previous page fades into a blur; the new one appears with .reveal. */
 @keyframes page-exit {
   to {

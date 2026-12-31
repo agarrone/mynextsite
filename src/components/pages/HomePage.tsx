@@ -54,7 +54,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <div>
         {/* Above the text, for the tongue of the frog. */}
         <Reveal order={0} className="relative z-10 flex flex-col gap-3">
-          <InteractiveFrog label={ui[lang].frog} lang={lang} />
+          <InteractiveFrog label={ui[lang].frog} />
           <h1 className="text-base font-medium">Antonin Garrone</h1>
         </Reveal>
         <Reveal order={1} className="mt-3 text-[var(--text-muted)]">

@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import FrogEyes from "@/components/FrogEyes";
-import FrogGreeting from "@/components/FrogGreeting";
 import FrogTongue from "@/components/FrogTongue";
 import {
   useAsleep,
@@ -11,7 +10,6 @@ import {
   useWink,
 } from "@/components/useFrogMoods";
 import { useGaze } from "@/components/useGaze";
-import type { Lang } from "@/content/i18n";
 
 type ClickState = "none" | "click1" | "click2" | "click3" | "annoyed";
 
@@ -32,17 +30,10 @@ const CLICK_IMAGES: Record<Exclude<ClickState, "none">, string> = {
 const HOVER_IMAGE = "/frog/hover.png";
 const ASLEEP_IMAGE = "/frog/asleep.png";
 const SURPRISED_IMAGE = "/frog/surprised.png";
-const EARS_IMAGE = "/frog/ears.png";
 /** Only the closed eye, laid over the current image. */
 const WINK_IMAGE = "/frog/wink.png";
 
-export default function InteractiveFrog({
-  label,
-  lang,
-}: {
-  label: string;
-  lang: Lang;
-}) {
+export default function InteractiveFrog({ label }: { label: string }) {
   const frogRef = useRef<HTMLDivElement>(null);
   const gaze = useGaze(frogRef);
   const asleep = useAsleep();
@@ -88,7 +79,6 @@ export default function InteractiveFrog({
   const currentImage = useMemo(() => {
     if (reaction === "sleep") return ASLEEP_IMAGE;
     if (reaction === "surprise") return SURPRISED_IMAGE;
-    if (reaction === "ears") return EARS_IMAGE;
     if (reaction === "wink") return DEFAULT_IMAGES[defaultImageIndex];
     if (clickState !== "none") {
       return CLICK_IMAGES[clickState];
@@ -105,10 +95,9 @@ export default function InteractiveFrog({
     return DEFAULT_IMAGES[defaultImageIndex];
   }, [reaction, clickState, surprised, asleep, isHovered, defaultImageIndex]);
 
-  // These appear without warning, so they are loaded beforehand.
+  // These two appear without warning, so they are loaded beforehand.
   useEffect(() => {
-    for (const src of [SURPRISED_IMAGE, ASLEEP_IMAGE, EARS_IMAGE])
-      new Image().src = src;
+    for (const src of [SURPRISED_IMAGE, ASLEEP_IMAGE]) new Image().src = src;
   }, []);
 
   const tilt = useMemo(() => {
@@ -120,9 +109,7 @@ export default function InteractiveFrog({
   }, [clickState, isHovered]);
 
   const isSpecialPose =
-    currentImage === SURPRISED_IMAGE ||
-    currentImage === ASLEEP_IMAGE ||
-    currentImage === EARS_IMAGE;
+    currentImage === SURPRISED_IMAGE || currentImage === ASLEEP_IMAGE;
   // Frowning or turned away, the frog no longer follows the mouse.
   const eyesFollow =
     !isSpecialPose && clickState !== "click3" && clickState !== "annoyed";
@@ -172,34 +159,31 @@ export default function InteractiveFrog({
           height: "60px",
         }}
       />
-      <FrogGreeting lang={lang} />
-      <div className="frog-pose absolute inset-0">
-        <img
-          src={currentImage}
-          alt=""
-          style={{
-            position: "absolute",
-            left: "50%",
-            top: "50%",
-            transform: "translate(-50%, -50%)",
-            width: "80px",
-            height: "80px",
-            // What surrounds the frog in these poses would be cut by the circle.
-            borderRadius: isSpecialPose ? 0 : "40px",
-            objectFit: "cover",
-            pointerEvents: "none",
-          }}
-        />
-        {gaze && eyesFollow && (
-          <FrogEyes gaze={gaze} raisedLid={currentImage === HOVER_IMAGE} />
-        )}
-        <img
-          src={WINK_IMAGE}
-          alt=""
-          className="pointer-events-none absolute inset-0 h-20 w-20 max-w-none object-cover"
-          style={{ visibility: winking && isResting ? "visible" : "hidden" }}
-        />
-      </div>
+      <img
+        src={currentImage}
+        alt=""
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          width: "80px",
+          height: "80px",
+          // What surrounds the frog in these poses would be cut by the circle.
+          borderRadius: isSpecialPose ? 0 : "40px",
+          objectFit: "cover",
+          pointerEvents: "none",
+        }}
+      />
+      {gaze && eyesFollow && (
+        <FrogEyes gaze={gaze} raisedLid={currentImage === HOVER_IMAGE} />
+      )}
+      <img
+        src={WINK_IMAGE}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-20 w-20 max-w-none object-cover"
+        style={{ visibility: winking && isResting ? "visible" : "hidden" }}
+      />
       <FrogTongue active={clickState === "none" && !isSpecialPose} />
     </div>
   );
