@@ -32,8 +32,8 @@ export const workItems: WorkItem[] = [
     role: { fr: "Responsable produit", en: "Product Manager" },
     date: { fr: "Depuis 2024", en: "Since 2024" },
     description: {
-      fr: "Au pôle ouverture des données publiques, pilotage produit avec l’équipe de data.gouv.fr et des outils qui l’entourent : l’explorateur de données, schema.data.gouv.fr et ouverture.data.gouv.fr. Nous partons des besoins des usagers pour choisir les priorités, et nous suivons l’impact. Je participe aussi à la mise en cohérence des produits données de la DINUM.",
-      en: "In the open public data unit, product management with the team for data.gouv.fr and the tools around it: the data explorer, schema.data.gouv.fr and ouverture.data.gouv.fr. We start from users’ needs to set priorities, and we track impact. I also help make data products more consistent across DINUM, the French government’s digital directorate.",
+      fr: "Au pôle ouverture des données publiques, pilotage produit avec l’équipe de data.gouv.fr et des outils qui l’entourent. Nous partons des besoins des usagers pour choisir les priorités, et nous suivons l’impact. Je participe aussi à la mise en cohérence des produits données de la DINUM.",
+      en: "In the open public data unit, product management with the team for data.gouv.fr and the tools around it. We start from users’ needs to set priorities, and we track impact. I also help make data products more consistent across DINUM, the French government’s digital directorate.",
     },
     image: "/work/dinum.png",
     isCurrent: true,
