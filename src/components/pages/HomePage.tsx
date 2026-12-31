@@ -1,6 +1,5 @@
 import HomeSection from "@/components/HomeSection";
 import InteractiveFrog from "@/components/InteractiveFrog";
-import Logo from "@/components/Logo";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { contacts } from "@/content/contacts";
@@ -39,13 +38,12 @@ const personSchema = {
 
 const dataGouv = (
   <a href="https://www.data.gouv.fr" className="hover:underline">
-    <Logo src="/logos/datagouv.png" isInline />
     data.gouv.fr
   </a>
 );
 
 export default function HomePage({ lang }: { lang: Lang }) {
-  const [beforeLink, afterLink] = bio[lang].split("data.gouv.fr,");
+  const [beforeLink, afterLink] = bio[lang].split("data.gouv.fr");
 
   return (
     <PageShell hasFrog>
@@ -62,10 +60,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
         <Reveal order={1} className="mt-3 text-[var(--text-muted)]">
           <p>
             {beforeLink}
-            {/* Kept together at the end of a line. */}
-            <span className="whitespace-nowrap">
-              {dataGouv},
-            </span>
+            {dataGouv}
             {afterLink}
           </p>
         </Reveal>

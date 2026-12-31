@@ -13,21 +13,13 @@ const darkThemeTone: Record<string, "white" | "light" | "brighter"> = {
   "/work/openfisca.png": "brighter",
 };
 
-type Props = {
-  src: string;
-  /** Within a sentence, instead of at the start of a row. */
-  isInline?: boolean;
-};
-
-export default function Logo({ src, isInline = false }: Props) {
+export default function Logo({ src }: { src: string }) {
   return (
     <img
       src={src}
       alt=""
       data-dark-theme={darkThemeTone[src]}
-      className={`logo shrink-0 rounded-[3px] object-contain ${
-        isInline ? "mr-[5px] inline-block h-[13px] w-[13px] align-[-1px]" : "mt-[3px] h-4 w-4"
-      }`}
+      className="logo mt-[3px] h-4 w-4 shrink-0 rounded-[3px] object-contain"
     />
   );
 }
