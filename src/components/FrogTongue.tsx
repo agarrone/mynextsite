@@ -13,7 +13,7 @@ const HOLD = 120;
 const BACK = 170;
 
 /** How long the frog keeps the mouse it has caught, in milliseconds. */
-const CATCH = 2500;
+const CATCH = 1500;
 /** Once it has let go, it leaves the mouse alone for this long. */
 const CATCH_REST = 6000;
 /** Pulling on the mouse stretches the tongue by this many pixels at most. */
