@@ -14,8 +14,8 @@ export type WorkItem = {
 const same = (text: string): Localized => ({ fr: text, en: text });
 
 export const workIntro: Localized = {
-  fr: "Je travaille à l’ouverture des données publiques, d’abord auprès des administrations, aujourd’hui sur le pilotage produit de data.gouv.fr.",
-  en: "I work on open public data, first with public administrations and now on product management for data.gouv.fr.",
+  fr: "Depuis 2019, je travaille à l’ouverture des données publiques, d’abord auprès des administrations, puis au pilotage produit de data.gouv.fr.",
+  en: "Since 2019, I have worked on open public data, first with public administrations, then on product management for data.gouv.fr.",
 };
 
 /** The résumé shown in the PDF reader: a file of the public folder. */
@@ -29,11 +29,11 @@ export const workItems: WorkItem[] = [
   {
     company: "DINUM",
     companyHref: "https://www.data.gouv.fr/products",
-    role: { fr: "Responsable produit data", en: "Data Product Manager" },
+    role: { fr: "Responsable produit", en: "Product Manager" },
     date: { fr: "Depuis 2024", en: "Since 2024" },
     description: {
-      fr: "Pilotage produit de data.gouv.fr avec l’équipe, participation à la mise en cohérence des produits données de la DINUM et suivi de leur impact.",
-      en: "Product management for data.gouv.fr with the team, helping to make data products more consistent across DINUM, the French government’s digital directorate, and tracking their impact.",
+      fr: "Au pôle ouverture des données publiques, pilotage produit avec l’équipe de data.gouv.fr et des outils qui l’entourent : l’explorateur de données, schema.data.gouv.fr et ouverture.data.gouv.fr. Nous partons des besoins des usagers pour choisir les priorités, et nous suivons l’impact. Je participe aussi à la mise en cohérence des produits données de la DINUM.",
+      en: "In the open public data unit, product management with the team for data.gouv.fr and the tools around it: the data explorer, schema.data.gouv.fr and ouverture.data.gouv.fr. We start from users’ needs to set priorities, and we track impact. I also help make data products more consistent across DINUM, the French government’s digital directorate.",
     },
     image: "/work/dinum.png",
     isCurrent: true,
@@ -44,8 +44,8 @@ export const workItems: WorkItem[] = [
     role: same("Product Owner"),
     date: same("2021 - 2024"),
     description: {
-      fr: "Préparation de la feuille de route et des priorités avec l’équipe, écoute des besoins des usagers et suivi de leur expérience.",
-      en: "Preparing the roadmap and priorities with the team, listening to users’ needs and following up on their experience.",
+      fr: "Préparation de la feuille de route et des priorités avec l’équipe. Je faisais aussi le lien avec les usagers, pour recueillir leurs besoins et suivre leur expérience.",
+      en: "Preparing the roadmap and priorities with the team. I was also the link with users, gathering their needs and following their experience.",
     },
     image: "/work/dinum.png",
   },
@@ -55,8 +55,8 @@ export const workItems: WorkItem[] = [
     role: same("Data Editor"),
     date: same("2020 - 2022"),
     description: {
-      fr: "Stratégie éditoriale de data.gouv.fr et travail sur la mesure de l’usage et de l’impact de l’open data.",
-      en: "Editorial strategy for data.gouv.fr, and work on measuring the use and impact of open data.",
+      fr: "Stratégie éditoriale de data.gouv.fr, et travaux pour mesurer l’usage et l’impact de l’open data.",
+      en: "Editorial strategy for data.gouv.fr, and work to measure the use and impact of open data.",
     },
     image: "/work/dinum.png",
   },
@@ -67,10 +67,10 @@ export const workItems: WorkItem[] = [
       fr: "Chargé de mission Open Data (alternance)",
       en: "Open Data Officer (apprenticeship)",
     },
-    date: same("2020"),
+    date: same("2019 - 2020"),
     description: {
-      fr: "Aide aux administrations dans leur démarche open data, sur les aspects juridiques, techniques et organisationnels.",
-      en: "Helping public administrations with open data, on legal, technical and organisational matters.",
+      fr: "Accompagnement des administrations dans l’ouverture de leurs données, sur les questions juridiques, techniques et d’organisation.",
+      en: "Supporting public administrations as they opened their data, on legal, technical and organisational questions.",
     },
     image: "/work/dinum.png",
   },
@@ -83,8 +83,8 @@ export const workItems: WorkItem[] = [
     },
     date: same("2019"),
     description: {
-      fr: "Recherche de partenaires en France et à l’international, échanges avec eux et aide à la priorisation selon leurs retours.",
-      en: "Looking for partners in France and abroad, talking with them and helping to set priorities based on their feedback.",
+      fr: "Recherche de partenaires en France et à l’international, et échanges avec eux. Leurs retours aidaient à choisir les priorités.",
+      en: "Looking for partners in France and abroad, and talking with them. Their feedback helped set priorities.",
     },
     image: "/work/openfisca.png",
   },
@@ -97,8 +97,8 @@ export const workItems: WorkItem[] = [
     },
     date: same("2018"),
     description: {
-      fr: "Étude des enjeux, des opportunités et des risques pour aider l’agence à se positionner.",
-      en: "Studying the challenges, opportunities and risks to help the agency define its position.",
+      fr: "Au département numérique, étude des enjeux, des opportunités et des risques pour aider l’agence à se positionner.",
+      en: "In the digital department, studying the challenges, opportunities and risks to help the agency define its position.",
     },
     image: "/work/afd.png",
   },
