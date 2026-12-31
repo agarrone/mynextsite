@@ -17,11 +17,11 @@ export default function WorkList({ lang }: { lang: Lang }) {
                   {item.role[lang]}
                   {item.isCurrent && <> <CurrentTag lang={lang} /></>}
                 </div>
-                <span className="shrink-0 text-xs leading-[22px] text-[var(--text-muted)]">
+                <span className="shrink-0 text-xs leading-[22px] row-muted">
                   {item.date[lang]}
                 </span>
               </div>
-              <div className="mt-0.5 flex items-baseline gap-2 text-[var(--text-muted)]">
+              <div className="mt-0.5 flex items-baseline gap-2 row-muted">
                 <Logo src={item.image} />
                 {item.company}
               </div>

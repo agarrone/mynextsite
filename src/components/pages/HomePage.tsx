@@ -36,15 +36,7 @@ const personSchema = {
   ],
 };
 
-const dataGouv = (
-  <a href="https://www.data.gouv.fr" className="hover:underline">
-    data.gouv.fr
-  </a>
-);
-
 export default function HomePage({ lang }: { lang: Lang }) {
-  const [beforeLink, afterLink] = bio[lang].split("data.gouv.fr");
-
   return (
     <PageShell hasFrog>
       <script
@@ -58,11 +50,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <h1 className="text-base font-medium">Antonin Garrone</h1>
         </Reveal>
         <Reveal order={1} className="mt-3 text-[var(--text-muted)]">
-          <p>
-            {beforeLink}
-            {dataGouv}
-            {afterLink}
-          </p>
+          <p>{bio[lang]}</p>
         </Reveal>
         <Reveal order={2} className="mt-3">
           <ul className="flex flex-wrap gap-x-4 gap-y-2">

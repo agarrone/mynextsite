@@ -30,7 +30,10 @@ export const workItems: WorkItem[] = [
   {
     company: "DINUM",
     companyHref: "https://www.data.gouv.fr/products",
-    role: { fr: "Responsable produit", en: "Product Manager" },
+    role: {
+      fr: "Product Manager et Product Designer",
+      en: "Product Manager and Product Designer",
+    },
     date: { fr: "Depuis 2024", en: "Since 2024" },
     description: {
       fr: "Au pôle ouverture des données publiques, pilotage produit avec l’équipe de data.gouv.fr et des outils qui l’entourent. Nous partons des besoins des usagers pour choisir les priorités, et nous suivons l’impact. Je participe aussi à la mise en cohérence des produits données de la DINUM.",

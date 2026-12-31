@@ -31,10 +31,9 @@ export type HomeItem = {
   contributionsOf?: string;
 };
 
-/** The first "data.gouv.fr" becomes a link on the home page. */
 export const bio: Localized = {
-  fr: "Product manager et product designer chez data.gouv.fr, curieux, touche-à-tout, avec un faible pour l’open data et l’open source.",
-  en: "Product manager and product designer at data.gouv.fr, curious about most things, with a soft spot for open data and open source.",
+  fr: "Product manager et product designer, curieux, touche-à-tout, avec un faible pour l’open data et l’open source.",
+  en: "Product manager and product designer, curious about most things, with a soft spot for open data and open source.",
 };
 
 export const currentTitle: Localized = {
@@ -49,8 +48,8 @@ export const current: HomeItem[] = [
       en: "The data.gouv.fr AI assistant",
     },
     details: {
-      fr: "Un assistant pour explorer les données ouvertes : on pose sa question en français, il interroge les données et répond avec du texte, un tableau, un graphique ou une carte.",
-      en: "An assistant for exploring open data: ask a question in French, and it queries the data and answers with text, a table, a chart or a map.",
+      fr: "Poser une question en français et obtenir une réponse tirée des données ouvertes.",
+      en: "Ask a question in French and get an answer drawn from open data.",
     },
     url: "https://github.com/agarrone",
     contributionsOf: "agarrone",
@@ -59,8 +58,8 @@ export const current: HomeItem[] = [
 ];
 
 export const proudTitle: Localized = {
-  fr: "Quelques fiertés",
-  en: "Some of the things I’m proud of",
+  fr: "Quelques fiertés partagées",
+  en: "Some things we’re proud of",
 };
 
 export const proud: HomeItem[] = [

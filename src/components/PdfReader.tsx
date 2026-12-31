@@ -7,7 +7,14 @@ import { ui, type Lang } from "@/content/i18n";
 import { playSound } from "@/lib/sounds";
 
 // The PDF engine is only downloaded when the reader opens.
-const PdfPages = dynamic(() => import("@/components/PdfPages"), { ssr: false });
+const PdfPages = dynamic(() => import("@/components/PdfPages"), {
+  ssr: false,
+  loading: () => (
+    <div className="mx-auto max-w-[800px]">
+      <div className="pdf-page" />
+    </div>
+  ),
+});
 
 const iconClass =
   "flex h-9 w-9 items-center justify-center text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]";
@@ -54,7 +61,7 @@ export default function PdfReader({
         onClick={(event) => event.target === event.currentTarget && close()}
         className="pdf-reader"
       >
-        <div className="flex h-full flex-col px-2.5 pb-2.5">
+        <div className="flex w-full min-w-0 flex-col px-2.5 pb-2.5">
           <div className="flex shrink-0 items-center py-1.5 pl-2.5">
             <p className="min-w-0 flex-1 truncate">{fileName}</p>
             <a

@@ -68,7 +68,7 @@ function RowContent({ item, lang }: { item: HomeItem; lang: Lang }) {
         <span className="min-w-0 flex-1">
           {item.title[lang]}
           {item.description && (
-            <span className="text-[var(--text-muted)]">
+            <span className="row-muted">
               {" "}
               {item.description[lang]}
             </span>
@@ -81,7 +81,7 @@ function RowContent({ item, lang }: { item: HomeItem; lang: Lang }) {
           )}
         </span>
         {item.year && (
-          <span className="shrink-0 self-start text-xs leading-[22px] text-[var(--text-muted)]">
+          <span className="shrink-0 self-start text-xs leading-[22px] row-muted">
             {item.year}
           </span>
         )}

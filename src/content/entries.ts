@@ -16,8 +16,8 @@ export type Entry = {
  */
 
 export const writingIntro: Localized = {
-  fr: "Des articles et des études sur l’open data : son impact, sa qualité, sa découvrabilité et ses réutilisations.",
-  en: "Articles and studies on open data: its impact, quality, discoverability and reuse.",
+  fr: "Quelques écrits dont je me souviens et dont j’ai retrouvé la trace en ligne.",
+  en: "Some pieces I remember and could find online.",
 };
 
 export const writing: Entry[] = [
@@ -78,8 +78,8 @@ export const writing: Entry[] = [
 ];
 
 export const speakingIntro: Localized = {
-  fr: "Des conférences, des tables rondes et des démos autour de l’open data et de data.gouv.fr.",
-  en: "Talks, panels and demos about open data and data.gouv.fr.",
+  fr: "Quelques interventions dont je me souviens et dont j’ai retrouvé la trace en ligne.",
+  en: "Some talks I remember and could find online.",
 };
 
 export const speaking: Entry[] = [
@@ -91,7 +91,7 @@ export const speaking: Entry[] = [
   },
   {
     year: 2026,
-    title: "Comment les initiatives de l'État peuvent soutenir la montée en capacité des collectivités en matière de données ?",
+    title: "Comment l'État peut soutenir la montée en capacité des collectivités en matière de données ?",
     url: "https://www.interconnectes.com/e/journee-expert-data-paris-2026/session/cd7f69ff-90cf-f011-8195-0022487f0371/table-ronde-comment-les-initiatives-de-l-etat-peuvent-soutenir-la-montee-en-capacite-des-collectivites-en-matiere-de-donnees-",
     logo: "interconnectes.png",
   },
@@ -203,7 +203,7 @@ export const teachingTitle: Localized = { fr: "Enseignement", en: "Teaching" };
 
 export const teachingIntro: Localized = {
   fr: "J’ai eu la chance d’intervenir dans ces universités.",
-  en: "I have had the chance to teach at these universities.",
+  en: "I have had the chance to speak at these universities.",
 };
 
 export const teaching: Entry[] = [

@@ -76,6 +76,22 @@ a.row-link:hover {
   text-decoration: none;
 }
 
+/* Grey text that takes the colour of the title when its row is pointed at. */
+.row-muted {
+  color: var(--text-muted);
+  transition: color 0.15s ease-out;
+}
+
+.row-link:focus-visible .row-muted {
+  color: var(--text-primary);
+}
+
+@media (hover: hover) {
+  .row-link:hover .row-muted {
+    color: var(--text-primary);
+  }
+}
+
 .row-marker {
   position: absolute;
   z-index: -1;
@@ -396,8 +412,9 @@ html[lang="en"] [data-not-found="fr"] {
   --frame: #f4f4f4;
   width: min(880px, 100vw - 24px);
   max-width: none;
-  height: min(920px, 100dvh - 24px);
-  max-height: none;
+  /* As high as the pages, up to the height of the window. */
+  height: fit-content;
+  max-height: min(920px, 100dvh - 24px);
   margin: auto;
   overflow: hidden;
   background: var(--frame);
@@ -418,6 +435,7 @@ html[lang="en"] [data-not-found="fr"] {
 }
 
 .pdf-reader[open] {
+  display: flex;
   opacity: 1;
   transform: none;
 }
@@ -435,17 +453,18 @@ html[lang="en"] [data-not-found="fr"] {
 }
 
 .pdf-scroll {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 4px 4px 24px;
+  padding: 4px;
   border-radius: 12px;
   outline-offset: -2px;
 }
 
 .pdf-page {
   position: relative;
+  aspect-ratio: 210 / 297;
   flex-shrink: 0;
   overflow: hidden;
   background: #ffffff;

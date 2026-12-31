@@ -67,6 +67,7 @@ export default function PdfPages({
           </a>
         </p>
       )}
+      {!pdf && !failed && <div className="pdf-page" />}
       {pdf &&
         width > 0 &&
         Array.from({ length: pdf.numPages }, (_, index) => (
