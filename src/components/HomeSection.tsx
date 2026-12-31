@@ -63,7 +63,7 @@ async function getCard(item: HomeItem, lang: Lang) {
 function RowContent({ item, lang }: { item: HomeItem; lang: Lang }) {
   return (
     <>
-      <div className="flex items-start gap-3">
+      <div className="flex items-baseline gap-3">
         {item.logo && <Logo src={`/logos/${item.logo}`} />}
         <span className="min-w-0 flex-1">
           {item.title[lang]}
@@ -81,7 +81,7 @@ function RowContent({ item, lang }: { item: HomeItem; lang: Lang }) {
           )}
         </span>
         {item.year && (
-          <span className="shrink-0 text-xs leading-[22px] text-[var(--text-muted)]">
+          <span className="shrink-0 self-start text-xs leading-[22px] text-[var(--text-muted)]">
             {item.year}
           </span>
         )}

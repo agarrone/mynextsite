@@ -21,7 +21,7 @@ export default function WorkList({ lang }: { lang: Lang }) {
                   {item.date[lang]}
                 </span>
               </div>
-              <div className="mt-0.5 flex items-start gap-2 text-[var(--text-muted)]">
+              <div className="mt-0.5 flex items-baseline gap-2 text-[var(--text-muted)]">
                 <Logo src={item.image} />
                 {item.company}
               </div>

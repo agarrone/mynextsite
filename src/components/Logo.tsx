@@ -13,13 +13,18 @@ const darkThemeTone: Record<string, "white" | "light" | "brighter"> = {
   "/work/openfisca.png": "brighter",
 };
 
+/**
+ * To be placed in an `items-baseline` row. Browsers do not put the text at the
+ * same height in its line, so the logo starts from the baseline, then goes
+ * down until its centre meets the centre of the capitals.
+ */
 export default function Logo({ src }: { src: string }) {
   return (
     <img
       src={src}
       alt=""
       data-dark-theme={darkThemeTone[src]}
-      className="logo mt-[3px] h-4 w-4 shrink-0 rounded-[3px] object-contain"
+      className="logo relative top-[2.7px] h-4 w-4 shrink-0 rounded-[3px] object-contain"
     />
   );
 }
