@@ -31,6 +31,12 @@ export type HomeItem = {
   contributionsOf?: string;
 };
 
+/** The first "data.gouv.fr" becomes a link on the home page. */
+export const bio: Localized = {
+  fr: "Product manager et product designer chez data.gouv.fr, curieux, touche-à-tout, avec un faible pour l’open data et l’open source.",
+  en: "Product manager and product designer at data.gouv.fr, curious about most things, with a soft spot for open data and open source.",
+};
+
 export const currentTitle: Localized = {
   fr: "En ce moment",
   en: "Currently working on",

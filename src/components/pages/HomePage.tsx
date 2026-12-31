@@ -1,10 +1,15 @@
-import type { ReactNode } from "react";
 import HomeSection from "@/components/HomeSection";
 import InteractiveFrog from "@/components/InteractiveFrog";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { contacts } from "@/content/contacts";
-import { current, currentTitle, proud, proudTitle } from "@/content/home";
+import {
+  bio,
+  current,
+  currentTitle,
+  proud,
+  proudTitle,
+} from "@/content/home";
 import { ui, type Lang } from "@/content/i18n";
 
 const personSchema = {
@@ -37,22 +42,9 @@ const dataGouv = (
   </a>
 );
 
-const intro: Record<Lang, ReactNode> = {
-  fr: (
-    <>
-      Product manager et product designer chez {dataGouv}, curieux,
-      touche-à-tout, avec un faible pour l’open data et l’open source.
-    </>
-  ),
-  en: (
-    <>
-      Product manager and product designer at {dataGouv}, curious about most
-      things, with a soft spot for open data and open source.
-    </>
-  ),
-};
-
 export default function HomePage({ lang }: { lang: Lang }) {
+  const [beforeLink, afterLink] = bio[lang].split("data.gouv.fr");
+
   return (
     <PageShell>
       <script
@@ -66,7 +58,11 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <h1 className="text-base font-medium">Antonin Garrone</h1>
         </Reveal>
         <Reveal order={1} className="mt-3 text-[var(--text-muted)]">
-          <p>{intro[lang]}</p>
+          <p>
+            {beforeLink}
+            {dataGouv}
+            {afterLink}
+          </p>
         </Reveal>
         <Reveal order={2} className="mt-3">
           <ul className="flex flex-wrap gap-x-4 gap-y-2">

@@ -15,6 +15,10 @@ export const pagePath = (page: PageKey, lang: Lang) => {
   return lang === "fr" ? slug || "/" : `/en${slug}`;
 };
 
+/** The whole site as plain text, for AIs. */
+export const llmsPath = (lang: Lang) =>
+  lang === "fr" ? "/llms.txt" : "/en/llms.txt";
+
 export const ui = {
   fr: {
     home: "Accueil",
@@ -119,7 +123,11 @@ export const pageMetadata = (page: PageKey, lang: Lang): Metadata => {
   return {
     title,
     description,
-    alternates: { canonical: url, languages: pageAlternates(page) },
+    alternates: {
+      canonical: url,
+      languages: pageAlternates(page),
+      types: { "text/plain": llmsPath(lang) },
+    },
     openGraph: {
       title,
       description,
