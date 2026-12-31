@@ -25,9 +25,6 @@ export default function WorkList({ lang }: { lang: Lang }) {
                 <Logo src={item.image} />
                 {item.company}
               </div>
-              <p className="mt-1 text-[var(--text-muted)]">
-                {item.description[lang]}
-              </p>
             </RowLink>
           </li>
         ))}

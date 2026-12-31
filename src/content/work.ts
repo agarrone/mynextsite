@@ -5,6 +5,7 @@ export type WorkItem = {
   companyHref: string;
   role: Localized;
   date: Localized;
+  /** Only in the plain text version of the site (llms.txt), not on the page. */
   description: Localized;
   image: string;
   /** Shows the "Current" tag. */
