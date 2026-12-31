@@ -24,7 +24,7 @@ export const writing: Entry[] = [
   {
     year: 2026,
     title: "Measuring the impact of open data in France",
-    url: "https://www.data.gouv.fr/api/1/datasets/r/289d1ade-1989-4926-a7c1-e014044c97ef",
+    url: "https://www.data.gouv.fr/datasets/etudes-impact-open-data?resource_id=289d1ade-1989-4926-a7c1-e014044c97ef",
     logo: "datagouv.png",
   },
   {
