@@ -1,7 +1,8 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "light" | "dark";
 
@@ -10,6 +11,8 @@ const STORAGE_KEY = "theme";
 export default function ThemeToggle({ label }: { label: string }) {
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<Theme>("light");
+
+  const fade = useRef<ViewTransition | null>(null);
 
   const applyTheme = (next: Theme) => {
     document.documentElement.classList.toggle("dark", next === "dark");
@@ -31,9 +34,28 @@ export default function ThemeToggle({ label }: { label: string }) {
 
   const handleToggle = () => {
     const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    applyTheme(next);
+    const update = () => {
+      flushSync(() => setTheme(next));
+      applyTheme(next);
+    };
     localStorage.setItem(STORAGE_KEY, next);
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      update();
+      return;
+    }
+
+    // The whole page fades from one theme to the other (see globals.css).
+    const root = document.documentElement;
+    root.dataset.themeFade = "";
+    const transition = document.startViewTransition(update);
+    fade.current = transition;
+    transition.finished.finally(() => {
+      if (fade.current === transition) delete root.dataset.themeFade;
+    });
   };
 
   if (!mounted) {

@@ -278,6 +278,17 @@ html[lang="en"] [data-not-found="fr"] {
   animation: none;
 }
 
+/* Switching between light and dark: the whole page fades as a single image. */
+:root[data-theme-fade] :is(.site-header, .site-nav) {
+  view-transition-name: none;
+}
+
+:root[data-theme-fade]::view-transition-old(root),
+:root[data-theme-fade]::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
 /*
  * The dot of the menu flies to the new page, swinging out to the left, then
  * pushes its name aside. Same movements as craft.gustavofior.com, whose springs
