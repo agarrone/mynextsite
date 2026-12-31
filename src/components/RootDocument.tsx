@@ -15,7 +15,17 @@ const themeScript = `(function () {
     ? stored === "dark"
     : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
+  try {
+    if (sessionStorage.getItem("flipped")) document.documentElement.dataset.flipped = "";
+  } catch (e) {}
 })();`;
+
+// After a change of language, the page stays at the same height.
+const scrollScript = `try {
+  var y = sessionStorage.getItem("flipped");
+  sessionStorage.removeItem("flipped");
+  if (y) scrollTo(0, Number(y));
+} catch (e) {}`;
 
 type Props = {
   lang: Lang;
@@ -57,6 +67,7 @@ export default function RootDocument({
           </aside>
         )}
         {children}
+        <script dangerouslySetInnerHTML={{ __html: scrollScript }} />
       </body>
     </html>
   );

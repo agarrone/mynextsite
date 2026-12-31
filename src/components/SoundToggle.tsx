@@ -3,6 +3,7 @@
 import { bind, play, setEnabled, unlock } from "cuelume";
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
+import { makeFrogReact } from "@/lib/frogReaction";
 
 const STORAGE_KEY = "sound";
 const CHANGE_EVENT = "soundchange";
@@ -32,6 +33,7 @@ export default function SoundToggle({ label }: { label: string }) {
     const next = !enabled;
     localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
     window.dispatchEvent(new Event(CHANGE_EVENT));
+    makeFrogReact("wink");
     if (next) {
       setEnabled(true);
       void unlock();

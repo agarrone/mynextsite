@@ -234,6 +234,24 @@ html[lang="en"] [data-not-found="fr"] {
   animation-delay: calc(0.1s + 0.05s * var(--order, 0));
 }
 
+/* The text was just rewritten in the other language (see flipText.ts). */
+[data-flipped]:not([data-navigated]) .reveal {
+  animation: none;
+}
+
+.flip-cell {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+}
+
+.flip-cell::after {
+  content: attr(data-flip);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  -webkit-text-fill-color: currentcolor;
+}
+
 /* The previous page fades into a blur; the new one appears with .reveal. */
 @keyframes page-exit {
   to {
@@ -276,6 +294,11 @@ html[lang="en"] [data-not-found="fr"] {
 ::view-transition-new(site-header),
 ::view-transition-new(site-nav) {
   animation: none;
+}
+
+:root[data-theme="dark"] .theme-moon,
+:root:not([data-theme="dark"]) .theme-sun {
+  display: none;
 }
 
 /* Switching between light and dark: the whole page fades as a single image. */

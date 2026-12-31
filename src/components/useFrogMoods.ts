@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from "react";
+import { onFrogReaction, type FrogReaction } from "@/lib/frogReaction";
 
 /** Without any sign of the visitor for this long, the frog falls asleep. */
 const SLEEP_AFTER = 60_000;
@@ -11,6 +12,29 @@ const SURPRISE_LENGTH = 900;
 const SURPRISE_DISTANCE = 110;
 /** …when it moves faster than this, in pixels per millisecond. */
 const SURPRISE_SPEED = 5;
+
+const REACTION_LENGTH = { sleep: 1600, surprise: 900, wink: 600 };
+
+/** Reaction to the buttons of the header; FrogTongue handles the tongue. */
+export function useReaction() {
+  const [reaction, setReaction] = useState<FrogReaction | null>(null);
+
+  useEffect(() => {
+    let timer = 0;
+    const stop = onFrogReaction((next) => {
+      if (next === "tongue") return;
+      setReaction(next);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => setReaction(null), REACTION_LENGTH[next]);
+    });
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
+  }, []);
+
+  return reaction;
+}
 
 export function useAsleep() {
   const [asleep, setAsleep] = useState(false);

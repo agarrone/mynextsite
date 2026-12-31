@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onFrogReaction } from "@/lib/frogReaction";
 
 /** The tongue shoots when the mouse comes this close to the mouth, in pixels. */
 const REACH = 110;
@@ -16,6 +17,9 @@ const BACK = 170;
  */
 const CELL = 1.382;
 const MOUTH = { x: 37.3, y: 29.6 };
+
+/** Towards the text below the frog, when it changes language; in cells. */
+const TEXT = { x: 34, y: 62 };
 
 /** The canvas is a square of cells around the mouth. */
 const HALF = Math.ceil(REACH / CELL) + 6;
@@ -149,8 +153,17 @@ export default function FrogTongue({ active }: { active: boolean }) {
       }
     };
 
+    const stopReacting = onFrogReaction((reaction) => {
+      if (reaction !== "tongue") return;
+      cancelAnimationFrame(frame);
+      target = TEXT;
+      start = performance.now();
+      frame = requestAnimationFrame(animate);
+    });
+
     window.addEventListener("pointermove", watch);
     return () => {
+      stopReacting();
       window.removeEventListener("pointermove", watch);
       cancelAnimationFrame(frame);
       context.clearRect(0, 0, canvas.width, canvas.height);

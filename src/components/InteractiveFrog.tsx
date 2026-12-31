@@ -3,7 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import FrogEyes from "@/components/FrogEyes";
 import FrogTongue from "@/components/FrogTongue";
-import { useAsleep, useSurprise, useWink } from "@/components/useFrogMoods";
+import {
+  useAsleep,
+  useReaction,
+  useSurprise,
+  useWink,
+} from "@/components/useFrogMoods";
 import { useGaze } from "@/components/useGaze";
 
 type ClickState = "none" | "click1" | "click2" | "click3" | "annoyed";
@@ -32,7 +37,8 @@ export default function InteractiveFrog({ label }: { label: string }) {
   const frogRef = useRef<HTMLDivElement>(null);
   const gaze = useGaze(frogRef);
   const asleep = useAsleep();
-  const winking = useWink();
+  const reaction = useReaction();
+  const winking = useWink() || reaction === "wink";
   const surprised = useSurprise(frogRef);
   const [isHovered, setIsHovered] = useState(false);
   const [clickState, setClickState] = useState<ClickState>("none");
@@ -71,6 +77,9 @@ export default function InteractiveFrog({ label }: { label: string }) {
   };
 
   const currentImage = useMemo(() => {
+    if (reaction === "sleep") return ASLEEP_IMAGE;
+    if (reaction === "surprise") return SURPRISED_IMAGE;
+    if (reaction === "wink") return DEFAULT_IMAGES[defaultImageIndex];
     if (clickState !== "none") {
       return CLICK_IMAGES[clickState];
     }
@@ -84,7 +93,7 @@ export default function InteractiveFrog({ label }: { label: string }) {
       return HOVER_IMAGE;
     }
     return DEFAULT_IMAGES[defaultImageIndex];
-  }, [clickState, surprised, asleep, isHovered, defaultImageIndex]);
+  }, [reaction, clickState, surprised, asleep, isHovered, defaultImageIndex]);
 
   // These two appear without warning, so they are loaded beforehand.
   useEffect(() => {
