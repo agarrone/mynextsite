@@ -41,7 +41,7 @@ export default function PdfReader({
         href={file}
         onClick={open}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-1.5 self-start text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline"
+        className="mt-0.5 inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline"
       >
         <FileText className="h-4 w-4" />
         PDF
