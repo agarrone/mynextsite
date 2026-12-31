@@ -46,7 +46,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
   const [beforeLink, afterLink] = bio[lang].split("data.gouv.fr");
 
   return (
-    <PageShell>
+    <PageShell hasFrog>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

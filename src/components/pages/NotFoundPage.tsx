@@ -22,7 +22,7 @@ const links: PageKey[] = ["home", "work", "writing", "speaking"];
 export default function NotFoundPage({ lang }: { lang: Lang }) {
   return (
     <div lang={lang} data-not-found={lang}>
-      <PageShell>
+      <PageShell hasFrog>
         <Reveal order={0} className="flex flex-col gap-3">
           {/* Same size and place as the frog of the home page. */}
           <div className="h-20 pt-1">
