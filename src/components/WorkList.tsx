@@ -13,15 +13,17 @@ export default function WorkList({ lang }: { lang: Lang }) {
           <li key={`${item.company}-${item.role.fr}`}>
             <RowLink href={item.companyHref} className="py-2.5">
               <div className="flex items-start gap-3">
-                <Logo src={item.image} />
                 <div className="min-w-0 flex-1">
                   {item.role[lang]}
                   {item.isCurrent && <> <CurrentTag lang={lang} /></>}
-                  <div className="text-[var(--text-muted)]">{item.company}</div>
                 </div>
                 <span className="shrink-0 text-xs leading-[22px] text-[var(--text-muted)]">
                   {item.date[lang]}
                 </span>
+              </div>
+              <div className="mt-0.5 flex items-start gap-2 text-[var(--text-muted)]">
+                <Logo src={item.image} />
+                {item.company}
               </div>
               <p className="mt-1 text-[var(--text-muted)]">
                 {item.description[lang]}
