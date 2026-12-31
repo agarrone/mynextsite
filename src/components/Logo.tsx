@@ -25,8 +25,8 @@ export default function Logo({ src, isInline = false }: Props) {
       src={src}
       alt=""
       data-dark-theme={darkThemeTone[src]}
-      className={`logo h-4 w-4 shrink-0 rounded-[3px] object-contain ${
-        isInline ? "mr-[3px] inline-block align-[-2.5px]" : "mt-[3px]"
+      className={`logo shrink-0 rounded-[3px] object-contain ${
+        isInline ? "mr-[5px] inline-block h-[13px] w-[13px] align-[-1px]" : "mt-[3px] h-4 w-4"
       }`}
     />
   );

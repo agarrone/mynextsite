@@ -38,7 +38,8 @@ const personSchema = {
 };
 
 const dataGouv = (
-  <a href="https://www.data.gouv.fr" className="hover:underline">
+  <a href="https://www.data.gouv.fr" className="text-link">
+    <Logo src="/logos/datagouv.png" isInline />
     data.gouv.fr
   </a>
 );
@@ -63,7 +64,6 @@ export default function HomePage({ lang }: { lang: Lang }) {
             {beforeLink}
             {/* Kept together at the end of a line. */}
             <span className="whitespace-nowrap">
-              <Logo src="/logos/datagouv.png" isInline />
               {dataGouv},
             </span>
             {afterLink}
