@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import FrogEyes from "@/components/FrogEyes";
-import FrogFlag from "@/components/FrogFlag";
+import FrogGreeting from "@/components/FrogGreeting";
 import FrogTongue from "@/components/FrogTongue";
 import {
   useAsleep,
@@ -89,8 +89,6 @@ export default function InteractiveFrog({
     if (reaction === "sleep") return ASLEEP_IMAGE;
     if (reaction === "surprise") return SURPRISED_IMAGE;
     if (reaction === "ears") return EARS_IMAGE;
-    // Same image as the new page, which takes over.
-    if (reaction === "flag") return DEFAULT_IMAGES[0];
     if (reaction === "wink") return DEFAULT_IMAGES[defaultImageIndex];
     if (clickState !== "none") {
       return CLICK_IMAGES[clickState];
@@ -174,32 +172,34 @@ export default function InteractiveFrog({
           height: "60px",
         }}
       />
-      <FrogFlag lang={lang} />
-      <img
-        src={currentImage}
-        alt=""
-        style={{
-          position: "absolute",
-          left: "50%",
-          top: "50%",
-          transform: "translate(-50%, -50%)",
-          width: "80px",
-          height: "80px",
-          // What surrounds the frog in these poses would be cut by the circle.
-          borderRadius: isSpecialPose ? 0 : "40px",
-          objectFit: "cover",
-          pointerEvents: "none",
-        }}
-      />
-      {gaze && eyesFollow && (
-        <FrogEyes gaze={gaze} raisedLid={currentImage === HOVER_IMAGE} />
-      )}
-      <img
-        src={WINK_IMAGE}
-        alt=""
-        className="pointer-events-none absolute inset-0 h-20 w-20 max-w-none object-cover"
-        style={{ visibility: winking && isResting ? "visible" : "hidden" }}
-      />
+      <FrogGreeting lang={lang} />
+      <div className="frog-pose absolute inset-0">
+        <img
+          src={currentImage}
+          alt=""
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "80px",
+            height: "80px",
+            // What surrounds the frog in these poses would be cut by the circle.
+            borderRadius: isSpecialPose ? 0 : "40px",
+            objectFit: "cover",
+            pointerEvents: "none",
+          }}
+        />
+        {gaze && eyesFollow && (
+          <FrogEyes gaze={gaze} raisedLid={currentImage === HOVER_IMAGE} />
+        )}
+        <img
+          src={WINK_IMAGE}
+          alt=""
+          className="pointer-events-none absolute inset-0 h-20 w-20 max-w-none object-cover"
+          style={{ visibility: winking && isResting ? "visible" : "hidden" }}
+        />
+      </div>
       <FrogTongue active={clickState === "none" && !isSpecialPose} />
     </div>
   );

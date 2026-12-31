@@ -14,7 +14,7 @@ export default function NavigationMarker() {
   useLayoutEffect(() => {
     if (pathname !== firstPathname.current) {
       document.documentElement.dataset.navigated = "";
-      delete document.documentElement.dataset.flag;
+      delete document.documentElement.dataset.greeting;
     }
   }, [pathname]);
 

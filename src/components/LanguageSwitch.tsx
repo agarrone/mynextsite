@@ -5,7 +5,6 @@ import { usePagePath } from "@/lib/usePagePath";
 import { useRef, type MouseEvent } from "react";
 import { ui, type Lang } from "@/content/i18n";
 import { flipTo } from "@/lib/flipText";
-import { makeFrogReact } from "@/lib/frogReaction";
 
 export default function LanguageSwitch({ lang }: { lang: Lang }) {
   const pathname = usePagePath();
@@ -48,8 +47,7 @@ export default function LanguageSwitch({ lang }: { lang: Lang }) {
     try {
       const html = await load();
       if (html) {
-        makeFrogReact("flag");
-        document.documentElement.dataset.flag = "up";
+        document.documentElement.dataset.greeting = "leaving";
         await flipTo(new DOMParser().parseFromString(html, "text/html"));
         // Read by RootDocument: the new page takes over without its entrance.
         sessionStorage.setItem("flipped", String(window.scrollY));

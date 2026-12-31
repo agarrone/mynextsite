@@ -18,8 +18,6 @@ const REACTION_LENGTH = {
   surprise: 900,
   wink: 600,
   ears: 1600,
-  // Longer than the page stays.
-  flag: 5000,
 };
 
 /** Reaction to the buttons of the header. */

@@ -18,7 +18,7 @@ const themeScript = `(function () {
   try {
     if (sessionStorage.getItem("flipped")) {
       document.documentElement.dataset.flipped = "";
-      document.documentElement.dataset.flag = "down";
+      document.documentElement.dataset.greeting = "arriving";
     }
   } catch (e) {}
 })();`;

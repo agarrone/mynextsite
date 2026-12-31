@@ -71,12 +71,11 @@ export async function flipTo(other: Document) {
   const texts = textNodes(other).map((node) => node.data);
   if (nodes.length !== texts.length) return;
 
-  const changed = nodes.filter((node, index) => {
-    if (node.data === texts[index]) return false;
-    node.data = texts[index];
-    return true;
+  nodes.forEach((node, index) => {
+    if (node.data !== texts[index]) node.data = texts[index];
   });
-  const lines = changed.filter(isOnScreen).map(split);
+  // Texts that are the same in both languages move too.
+  const lines = nodes.filter(isOnScreen).map(split);
   let cells = lines.flatMap((line) => line.cells);
 
   await new Promise<void>((resolve) => {

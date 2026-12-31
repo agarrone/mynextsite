@@ -229,46 +229,55 @@ html[lang="en"] [data-not-found="fr"] {
   -webkit-text-fill-color: currentcolor;
 }
 
-/* Flag of the frog when the language changes (see FrogFlag.tsx). */
-@keyframes flag-raise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
+/* Pose of the frog when the language changes (see FrogGreeting.tsx). */
+@keyframes frog-hop {
+  50% {
+    transform: translateY(-4px);
   }
 }
 
-@keyframes flag-wave {
-  50% {
+@keyframes frog-hide {
+  to {
     visibility: hidden;
   }
 }
 
-.frog-flag {
+@keyframes frog-show {
+  from {
+    visibility: hidden;
+  }
+}
+
+.frog-greeting {
   display: none;
   position: absolute;
+  inset: 0;
+  width: 80px;
+  height: 80px;
   max-width: none;
+  object-fit: cover;
   pointer-events: none;
 }
 
-[data-flag="up"] .frog-flag-there,
-[data-flag="down"] .frog-flag-here {
+[data-greeting="leaving"] .frog-greeting-there,
+[data-greeting="arriving"] .frog-greeting-here {
   display: block;
 }
 
-[data-flag="up"] .frog-flag {
-  animation: flag-raise 0.25s steps(5) both;
+[data-greeting="leaving"] .frog-greeting {
+  animation: frog-hop 0.25s ease-out;
 }
 
-[data-flag="down"] .frog-flag {
-  animation: flag-raise 0.25s steps(5) 1.5s reverse both;
+[data-greeting="leaving"] .frog-pose {
+  visibility: hidden;
 }
 
-.frog-flag > g {
-  animation: flag-wave 0.6s step-end infinite;
+[data-greeting="arriving"] .frog-greeting {
+  animation: frog-hide 1.8s step-end both;
 }
 
-.frog-flag > g + g {
-  animation-delay: -0.3s;
+[data-greeting="arriving"] .frog-pose {
+  animation: frog-show 1.8s step-end both;
 }
 
 /* The previous page fades into a blur; the new one appears with .reveal. */
