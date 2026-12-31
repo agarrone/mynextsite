@@ -82,7 +82,7 @@ export default function PostCard({ post, lang }: { post: Post; lang: Lang }) {
                 key={name}
                 className="flex items-center gap-1 whitespace-nowrap"
               >
-                <Icon size={14} strokeWidth={1.75} />
+                <Icon size={16} />
                 {compact.format(value)}
               </li>
             )

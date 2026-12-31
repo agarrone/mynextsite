@@ -1,10 +1,14 @@
 "use client";
 
+import { play } from "cuelume";
 import Link from "next/link";
 import { usePagePath } from "@/lib/usePagePath";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { playHoverSound } from "@/lib/hoverSound";
 import { pagePath, pages, ui, type Lang, type PageKey } from "@/content/i18n";
+
+/** The whoosh is naturally louder than the other sounds of the site. */
+const NAVIGATE_VOLUME = 0.25;
 
 const navPages: PageKey[] = ["home", "work", "writing", "speaking"];
 
@@ -55,9 +59,15 @@ export default function NavLinks({ lang, onNavigate }: Props) {
             )}
             <Link
               href={href}
-              onClick={onNavigate}
+              onClick={() => {
+                if (!isCurrent)
+                  play("navigate", {
+                    emphasis: "subtle",
+                    volume: NAVIGATE_VOLUME,
+                  });
+                onNavigate?.();
+              }}
               onPointerEnter={(event) => playHover(event, index)}
-              data-cuelume-navigate={isCurrent ? undefined : ""}
               aria-current={isCurrent ? "page" : undefined}
               className={`relative inline-block py-1 transition-colors hover:text-[var(--text-primary)] ${
                 isCurrent
