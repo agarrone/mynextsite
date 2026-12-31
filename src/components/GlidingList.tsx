@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
-import { playHoverSound } from "@/lib/hoverSound";
+import { playHoverSound } from "@/lib/sounds";
 
 /** Delay before the background leaves when the mouse is between two rows. */
 const LEAVE_DELAY = 120;
-const HOVER_VOLUME = 0.35;
+const HOVER_VOLUME = 0.6;
 
 /**
  * List whose hovered row, marked with data-row, gets a background that glides

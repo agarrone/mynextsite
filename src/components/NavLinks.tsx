@@ -1,14 +1,10 @@
 "use client";
 
-import { play } from "cuelume";
 import Link from "next/link";
 import { usePagePath } from "@/lib/usePagePath";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { playHoverSound } from "@/lib/hoverSound";
+import { playHoverSound, playSound } from "@/lib/sounds";
 import { pagePath, pages, ui, type Lang, type PageKey } from "@/content/i18n";
-
-/** The whoosh is naturally louder than the other sounds of the site. */
-const NAVIGATE_VOLUME = 0.25;
 
 const navPages: PageKey[] = ["home", "work", "writing", "speaking"];
 
@@ -37,7 +33,7 @@ export default function NavLinks({ lang, onNavigate }: Props) {
   const playHover = (event: PointerEvent, index: number) => {
     const direction = index < lastHovered.current ? "back" : "forward";
     lastHovered.current = index;
-    if (event.pointerType === "mouse") playHoverSound(direction, 0.5);
+    if (event.pointerType === "mouse") playHoverSound(direction, 0.65);
   };
 
   return (
@@ -60,11 +56,7 @@ export default function NavLinks({ lang, onNavigate }: Props) {
             <Link
               href={href}
               onClick={() => {
-                if (!isCurrent)
-                  play("navigate", {
-                    emphasis: "subtle",
-                    volume: NAVIGATE_VOLUME,
-                  });
+                if (!isCurrent) playSound("navigate");
                 onNavigate?.();
               }}
               onPointerEnter={(event) => playHover(event, index)}

@@ -4,6 +4,7 @@ import { Download, FileText, X } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRef, useState, type MouseEvent } from "react";
 import { ui, type Lang } from "@/content/i18n";
+import { playSound } from "@/lib/sounds";
 
 // The PDF engine is only downloaded when the reader opens.
 const PdfPages = dynamic(() => import("@/components/PdfPages"), { ssr: false });
@@ -29,6 +30,7 @@ export default function PdfReader({
     // Cmd, Ctrl or Shift + click keeps opening the file in a tab.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
+    playSound("open");
     setOpened(true);
     dialogRef.current?.showModal();
   };
@@ -39,7 +41,6 @@ export default function PdfReader({
         href={file}
         onClick={open}
         aria-haspopup="dialog"
-        data-cuelume-open
         className="inline-flex items-center gap-1.5 self-start text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:underline"
       >
         <FileText className="h-4 w-4" />
@@ -66,9 +67,11 @@ export default function PdfReader({
             </a>
             <button
               type="button"
-              onClick={close}
+              onClick={() => {
+                playSound("close");
+                close();
+              }}
               aria-label={ui[lang].pdfClose}
-              data-cuelume-close
               className={iconClass}
             >
               <X className="h-4 w-4" />
