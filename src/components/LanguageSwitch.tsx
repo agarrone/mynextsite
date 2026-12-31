@@ -1,11 +1,11 @@
 "use client";
 
 import { Languages } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/usePagePath";
 import { ui, type Lang } from "@/content/i18n";
 
 export default function LanguageSwitch({ lang }: { lang: Lang }) {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const other: Lang = lang === "fr" ? "en" : "fr";
   const href =
     lang === "fr"

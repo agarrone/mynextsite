@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/usePagePath";
 import { useLayoutEffect, useRef } from "react";
 
 /**
@@ -8,7 +8,7 @@ import { useLayoutEffect, useRef } from "react";
  * pages appear faster than on the first visit (see .reveal in globals.css).
  */
 export default function NavigationMarker() {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const firstPathname = useRef(pathname);
 
   useLayoutEffect(() => {

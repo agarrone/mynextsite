@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/lib/usePagePath";
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { playHoverSound } from "@/lib/hoverSound";
 import { pagePath, pages, ui, type Lang, type PageKey } from "@/content/i18n";
@@ -14,7 +14,7 @@ type Props = {
 };
 
 export default function NavLinks({ lang, onNavigate }: Props) {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const current = navPages.findIndex(
     (page) => pagePath(page, lang) === pathname,
   );
