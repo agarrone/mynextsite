@@ -1,3 +1,5 @@
+import { playFlaps } from "@/lib/flapSound";
+
 const STEP = 45;
 /** Letters of similar widths together, so that they fit in the same cells. */
 const alphabets = [
@@ -77,6 +79,16 @@ export async function flipTo(other: Document) {
   // Texts that are the same in both languages move too.
   const lines = nodes.filter(isOnScreen).map(split);
   let cells = lines.flatMap((line) => line.cells);
+
+  const longest = Math.max(0, ...cells.map(({ steps }) => steps));
+  playFlaps(
+    Array.from(
+      { length: longest },
+      (_, step) =>
+        cells.filter(({ steps }) => steps > step).length / cells.length,
+    ),
+    STEP,
+  );
 
   await new Promise<void>((resolve) => {
     const start = performance.now();
