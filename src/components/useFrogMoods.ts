@@ -13,16 +13,22 @@ const SURPRISE_DISTANCE = 110;
 /** …when it moves faster than this, in pixels per millisecond. */
 const SURPRISE_SPEED = 5;
 
-const REACTION_LENGTH = { sleep: 1600, surprise: 900, wink: 600 };
+const REACTION_LENGTH = {
+  sleep: 1600,
+  surprise: 900,
+  wink: 600,
+  ears: 1600,
+  // Longer than the page stays.
+  flag: 5000,
+};
 
-/** Reaction to the buttons of the header; FrogTongue handles the tongue. */
+/** Reaction to the buttons of the header. */
 export function useReaction() {
   const [reaction, setReaction] = useState<FrogReaction | null>(null);
 
   useEffect(() => {
     let timer = 0;
     const stop = onFrogReaction((next) => {
-      if (next === "tongue") return;
       setReaction(next);
       clearTimeout(timer);
       timer = window.setTimeout(() => setReaction(null), REACTION_LENGTH[next]);

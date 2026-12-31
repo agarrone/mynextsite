@@ -1,28 +1,5 @@
 @import "tailwindcss";
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-400.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-500.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi-700.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-  font-style: normal;
-}
+@import "./fonts.css";
 
 :root {
   --background: #ffffff;
@@ -250,6 +227,48 @@ html[lang="en"] [data-not-found="fr"] {
   left: 50%;
   transform: translateX(-50%);
   -webkit-text-fill-color: currentcolor;
+}
+
+/* Flag of the frog when the language changes (see FrogFlag.tsx). */
+@keyframes flag-raise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes flag-wave {
+  50% {
+    visibility: hidden;
+  }
+}
+
+.frog-flag {
+  display: none;
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+[data-flag="up"] .frog-flag-there,
+[data-flag="down"] .frog-flag-here {
+  display: block;
+}
+
+[data-flag="up"] .frog-flag {
+  animation: flag-raise 0.25s steps(5) both;
+}
+
+[data-flag="down"] .frog-flag {
+  animation: flag-raise 0.25s steps(5) 1.5s reverse both;
+}
+
+.frog-flag > g {
+  animation: flag-wave 0.6s step-end infinite;
+}
+
+.frog-flag > g + g {
+  animation-delay: -0.3s;
 }
 
 /* The previous page fades into a blur; the new one appears with .reveal. */

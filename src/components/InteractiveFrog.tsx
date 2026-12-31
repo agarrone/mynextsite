@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import FrogEyes from "@/components/FrogEyes";
+import FrogFlag from "@/components/FrogFlag";
 import FrogTongue from "@/components/FrogTongue";
 import {
   useAsleep,
@@ -10,6 +11,7 @@ import {
   useWink,
 } from "@/components/useFrogMoods";
 import { useGaze } from "@/components/useGaze";
+import type { Lang } from "@/content/i18n";
 
 type ClickState = "none" | "click1" | "click2" | "click3" | "annoyed";
 
@@ -30,10 +32,17 @@ const CLICK_IMAGES: Record<Exclude<ClickState, "none">, string> = {
 const HOVER_IMAGE = "/frog/hover.png";
 const ASLEEP_IMAGE = "/frog/asleep.png";
 const SURPRISED_IMAGE = "/frog/surprised.png";
+const EARS_IMAGE = "/frog/ears.png";
 /** Only the closed eye, laid over the current image. */
 const WINK_IMAGE = "/frog/wink.png";
 
-export default function InteractiveFrog({ label }: { label: string }) {
+export default function InteractiveFrog({
+  label,
+  lang,
+}: {
+  label: string;
+  lang: Lang;
+}) {
   const frogRef = useRef<HTMLDivElement>(null);
   const gaze = useGaze(frogRef);
   const asleep = useAsleep();
@@ -79,6 +88,9 @@ export default function InteractiveFrog({ label }: { label: string }) {
   const currentImage = useMemo(() => {
     if (reaction === "sleep") return ASLEEP_IMAGE;
     if (reaction === "surprise") return SURPRISED_IMAGE;
+    if (reaction === "ears") return EARS_IMAGE;
+    // Same image as the new page, which takes over.
+    if (reaction === "flag") return DEFAULT_IMAGES[0];
     if (reaction === "wink") return DEFAULT_IMAGES[defaultImageIndex];
     if (clickState !== "none") {
       return CLICK_IMAGES[clickState];
@@ -95,9 +107,10 @@ export default function InteractiveFrog({ label }: { label: string }) {
     return DEFAULT_IMAGES[defaultImageIndex];
   }, [reaction, clickState, surprised, asleep, isHovered, defaultImageIndex]);
 
-  // These two appear without warning, so they are loaded beforehand.
+  // These appear without warning, so they are loaded beforehand.
   useEffect(() => {
-    for (const src of [SURPRISED_IMAGE, ASLEEP_IMAGE]) new Image().src = src;
+    for (const src of [SURPRISED_IMAGE, ASLEEP_IMAGE, EARS_IMAGE])
+      new Image().src = src;
   }, []);
 
   const tilt = useMemo(() => {
@@ -109,7 +122,9 @@ export default function InteractiveFrog({ label }: { label: string }) {
   }, [clickState, isHovered]);
 
   const isSpecialPose =
-    currentImage === SURPRISED_IMAGE || currentImage === ASLEEP_IMAGE;
+    currentImage === SURPRISED_IMAGE ||
+    currentImage === ASLEEP_IMAGE ||
+    currentImage === EARS_IMAGE;
   // Frowning or turned away, the frog no longer follows the mouse.
   const eyesFollow =
     !isSpecialPose && clickState !== "click3" && clickState !== "annoyed";
@@ -159,6 +174,7 @@ export default function InteractiveFrog({ label }: { label: string }) {
           height: "60px",
         }}
       />
+      <FrogFlag lang={lang} />
       <img
         src={currentImage}
         alt=""

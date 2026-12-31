@@ -1,5 +1,5 @@
 /** What the frog of the home page does when a button of the header is used. */
-export type FrogReaction = "sleep" | "surprise" | "wink" | "tongue";
+export type FrogReaction = "sleep" | "surprise" | "wink" | "ears" | "flag";
 
 const EVENT = "frogreaction";
 

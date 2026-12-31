@@ -16,7 +16,10 @@ const themeScript = `(function () {
     : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   try {
-    if (sessionStorage.getItem("flipped")) document.documentElement.dataset.flipped = "";
+    if (sessionStorage.getItem("flipped")) {
+      document.documentElement.dataset.flipped = "";
+      document.documentElement.dataset.flag = "down";
+    }
   } catch (e) {}
 })();`;
 

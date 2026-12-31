@@ -48,7 +48,8 @@ export default function LanguageSwitch({ lang }: { lang: Lang }) {
     try {
       const html = await load();
       if (html) {
-        makeFrogReact("tongue");
+        makeFrogReact("flag");
+        document.documentElement.dataset.flag = "up";
         await flipTo(new DOMParser().parseFromString(html, "text/html"));
         // Read by RootDocument: the new page takes over without its entrance.
         sessionStorage.setItem("flipped", String(window.scrollY));
