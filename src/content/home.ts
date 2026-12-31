@@ -58,8 +58,8 @@ export const current: HomeItem[] = [
 ];
 
 export const proudTitle: Localized = {
-  fr: "Quelques fiertés partagées",
-  en: "Some things we’re proud of",
+  fr: "Quelques réussites collectives",
+  en: "Some things we achieved together",
 };
 
 export const proud: HomeItem[] = [
