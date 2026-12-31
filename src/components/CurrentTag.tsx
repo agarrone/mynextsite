@@ -13,9 +13,9 @@ const centring: Record<Lang, string> = {
 export default function CurrentTag({ lang }: { lang: Lang }) {
   return (
     <span
-      className={`current-tag ml-1 inline-block rounded-full border align-[1.5px] text-[12px] leading-[17px] ${centring[lang]}`}
+      className={`current-tag ml-1 inline-block rounded-full border align-[1px] text-[12px] leading-[17px] ${centring[lang]}`}
     >
-      <span className="inline-block -translate-y-[0.5px]">{ui[lang].current}</span>
+      <span className="inline-block -translate-y-[0.2px]">{ui[lang].current}</span>
     </span>
   );
 }
